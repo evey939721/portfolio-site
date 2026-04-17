@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: 'Parabole';
+  src: url('/fonts/Parabole.woff2') format('woff2'),
+       url('/fonts/Parabole.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #fcfcfc;
+  --foreground: #1e1e1e;
+  --bg-primary: #fcfcfc;
+  --bg-secondary: #f9f9f9;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f5f5;
+  --border-color: #b4b4b4;
+  --text-primary: #1e1e1e;
+  --text-dim: #eaeaea;
+  --text-label: rgba(0,0,0,0.5);
+  --text-muted: rgba(0,0,0,0.6);
+  --text-subtle: rgba(0,0,0,0.3);
+  --text-80: rgba(0,0,0,0.8);
+  --header-bg: #ffffff;
+  --bg-detail: #f2f2f2;
+  --border-detail: #d5d5d5;
+  --bg-contact: #f5f5f5;
+}
+
+.dark {
+  --background: #131313;
+  --foreground: #ededed;
+  --bg-primary: #131313;
+  --bg-secondary: #0f0f0f;
+  --bg-card: #1e1e1e;
+  --bg-card-hover: #262626;
+  --border-color: #808080;
+  --text-primary: #ffffff;
+  --text-dim: #514f4f;
+  --text-label: rgba(255,255,255,0.7);
+  --text-muted: rgba(255,255,255,0.6);
+  --text-subtle: rgba(255,255,255,0.5);
+  --text-80: rgba(255,255,255,0.8);
+  --header-bg: #0f0f0f;
+  --bg-detail: #0f0f0f;
+  --border-detail: #808080;
+  --bg-contact: #1d1c1c;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+
+/* Responsive gallery columns */
+.about-gallery {
+  columns: 1;
+  column-gap: 16px;
+}
+@media (min-width: 768px) {
+  .about-gallery { columns: 2; }
+}
+@media (min-width: 1024px) {
+  .about-gallery { columns: 3; }
 }
