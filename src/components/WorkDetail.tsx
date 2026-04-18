@@ -91,12 +91,12 @@ function WorkShowViewer({ pages, startIndex, onClose, isDark, isLandingViewer }:
       )}
 
       {/* Scrollable content */}
-      <div style={{ width: "100%", height: "100%", overflowY: "auto", display: "flex", alignItems: isLP ? "flex-start" : "center", justifyContent: "center", padding: isLP ? "56px 80px" : "30px 80px" }}>
+      <div className="work-show-scroll" style={{ width: "100%", height: "100%", overflowY: "auto", display: "flex", alignItems: isLP ? "flex-start" : "center", justifyContent: "center" }}>
         <div
           onClick={(e) => e.stopPropagation()}
+          className="work-show-inner"
           style={{
             width: isLP ? "950px" : "auto",
-            maxWidth: isLP ? "calc(100% - 40px)" : "80%",
             flexShrink: 0,
             opacity: visible ? 1 : 0,
             transform: visible ? "scale(1)" : "scale(0.97)",
@@ -276,7 +276,7 @@ export default function WorkDetail({ project }: { project: Project }) {
       </div>
 
       {/* Content area */}
-      <div ref={contentRef} className="flex-1 md:ml-[300px] p-[30px] pt-[70px] md:pt-[30px]" style={{ background: "var(--bg-detail)", borderLeft: "0.5px solid var(--border-detail)" }}>
+      <div ref={contentRef} className="flex-1 md:ml-[300px] detail-content" style={{ background: "var(--bg-detail)", borderLeft: "0.5px solid var(--border-detail)" }}>
         <motion.div key={activeView} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
           {activeView === "feature" && buildColumns()}
           {activeView === "presskit" && project.presskit && (

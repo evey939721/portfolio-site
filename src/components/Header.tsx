@@ -80,7 +80,7 @@ export default function Header() {
           }}
         >
           WORK
-          <span className="absolute bottom-0 left-1/2 h-[3px] bg-white group-hover/work:w-[16px] w-0 transition-all duration-300 ease-out" style={{ transform: "translateX(-50%)" }} />
+          <span className="absolute bottom-0 left-1/2 h-[3px] group-hover/work:w-[16px] w-0 transition-all duration-300 ease-out" style={{ transform: "translateX(-50%)", background: "var(--text-primary)" }} />
         </Link>
         <Link
           href="/about"
@@ -93,7 +93,7 @@ export default function Header() {
           }}
         >
           ABOUT
-          <span className="absolute bottom-0 left-1/2 h-[3px] bg-white group-hover/about:w-[16px] w-0 transition-all duration-300 ease-out" style={{ transform: "translateX(-50%)" }} />
+          <span className="absolute bottom-0 left-1/2 h-[3px] group-hover/about:w-[16px] w-0 transition-all duration-300 ease-out" style={{ transform: "translateX(-50%)", background: "var(--text-primary)" }} />
         </Link>
       </nav>
 

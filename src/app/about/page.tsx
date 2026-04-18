@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Lightbox from "@/components/Lightbox";
+import ScrollToTop from "@/components/ScrollToTop";
 import { assetPath } from "@/lib/basePath";
 
 interface ContactItem { label: string; value: string }
@@ -48,7 +49,7 @@ export default function AboutPage() {
 
   return (
     <div style={{ background: "var(--bg-secondary)", minHeight: "100vh" }}>
-      {/* Sticky header: title + contact — fixed below nav header */}
+      {/* Header: sticky on all screens, contact hidden on mobile */}
       <section
         style={{
           position: "sticky",
@@ -60,9 +61,9 @@ export default function AboutPage() {
       >
         <div className="flex flex-col md:flex-row">
           {/* Title */}
-          <div className="flex-1 p-6 md:p-[40px_54px_40px_54px] lg:p-[53px_54px_40px_54px]">
+          <div className="flex-1 p-5 md:p-[40px_54px_40px_54px] lg:p-[53px_54px_40px_54px]">
             <h1
-              className="text-[28px] md:text-[36px] lg:text-[45px] leading-[1.2]"
+              className="text-[30px] md:text-[36px] lg:text-[45px] leading-[1.2]"
               style={{ fontFamily: "Arial, sans-serif", color: "var(--text-primary)" }}
             >
               I am a designer, diver &amp; photographer<br />
@@ -70,9 +71,9 @@ export default function AboutPage() {
             </h1>
           </div>
 
-          {/* Contact panel */}
+          {/* Contact panel — hidden on mobile */}
           <div
-            className="w-full md:w-[339px] shrink-0"
+            className="hidden md:block w-full md:w-[339px] shrink-0"
             style={{
               background: "var(--bg-primary)",
               borderLeft: "0.5px solid var(--border-color)",
@@ -185,6 +186,8 @@ export default function AboutPage() {
         isVideo={lightboxSrc ? isVideo(lightboxSrc) : false}
         onClose={() => setLightboxSrc(null)}
       />
+
+      <ScrollToTop />
     </div>
   );
 }

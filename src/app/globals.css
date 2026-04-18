@@ -76,7 +76,90 @@ html {
   border-radius: 3px;
 }
 
-/* Responsive gallery columns */
+/* Desktop-only absolute positioning for home left column bands */
+@media (min-width: 1024px) {
+  .home-tools-band {
+    position: absolute;
+    left: 0; right: 0;
+    top: 220px;
+    height: 91px;
+    padding: 0 59px;
+  }
+  .home-contact-band {
+    position: absolute;
+    left: 0; right: 0;
+    top: 310px;
+    height: 152px;
+    padding: 24px 60px;
+  }
+  .home-edu-row {
+    display: flex;
+    padding: 0 59px;
+    margin-top: 2px;
+  }
+  .home-edu-col { width: 324px; }
+  .home-title-row { padding: 0 54px; }
+}
+
+/* Mobile layout for home bands */
+@media (max-width: 1023px) {
+  .home-tools-band {
+    margin-top: 28px;
+    padding: 20px 16px;
+  }
+  .home-contact-band {
+    padding: 20px 16px;
+  }
+  .home-edu-row {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 16px;
+    margin-top: 16px;
+  }
+  .home-title-row { padding: 0 16px; }
+}
+
+/* Shared styles for home bands */
+.home-tools-band {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bg-primary);
+  border-top: 0.5px solid var(--border-color);
+  border-bottom: 0.5px solid var(--border-color);
+}
+.home-contact-band {
+  background: var(--bg-contact);
+  border-top: 0.5px solid var(--border-color);
+}
+
+/* WorkShow viewer responsive */
+.work-show-scroll {
+  padding: 16px 10px;
+}
+.work-show-inner {
+  max-width: calc(100% - 20px);
+}
+@media (min-width: 768px) {
+  .work-show-scroll {
+    padding: 30px 80px;
+  }
+  .work-show-inner {
+    max-width: 80%;
+  }
+}
+
+/* Detail page content area */
+.detail-content {
+  padding: 60px 10px 10px 10px !important;
+}
+@media (min-width: 768px) {
+  .detail-content {
+    padding: 30px !important;
+  }
+}
 .about-gallery {
   columns: 1;
   column-gap: 16px;

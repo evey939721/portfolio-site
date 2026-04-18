@@ -29,7 +29,7 @@ export default function Timeline({ onProjectClick }: TimelineProps) {
   return (
     <div className="flex flex-col gap-[20px]" style={{ fontFamily: "Arial, sans-serif" }}>
       {timelineGroups.map((group) => (
-        <div key={group.label} className="flex items-center" style={{ gap: group.label === "Freelancer" ? "25px" : "60px" }}>
+        <div key={group.label} className="flex items-start" style={{ gap: group.label === "Freelancer" ? "25px" : "60px" }}>
           <span
             className="shrink-0 text-[14px]"
             style={{ color: "var(--text-primary)", lineHeight: "1.2" }}
