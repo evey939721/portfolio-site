@@ -39,9 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Large media files (>100MB GitHub limit)
-public/about/9.mov
-public/about/10.MOV
-public/projects/6-agld/landingpage.mp4
-public/projects/2-ballet-crypto/Presskit.pdf
