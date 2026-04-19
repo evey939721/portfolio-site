@@ -12,9 +12,9 @@ export default function Home() {
   return (
     <div className="min-h-screen" style={{ background: "var(--bg-primary)" }}>
       {/* Top section */}
-      <section className="flex flex-col lg:flex-row lg:min-h-[462px]">
+      <section className="flex flex-col lg:flex-row lg:min-h-[32vw]">
         {/* Left column — flow layout on mobile, absolute positioning on desktop */}
-        <div className="w-full lg:max-w-[732px] lg:relative lg:min-h-[462px]">
+        <div className="w-full lg:w-[50vw] lg:max-w-[732px] lg:relative lg:min-h-[32vw]">
           {/* EVEY GUAN — scale to fill width on mobile */}
           <div className="flex justify-between home-title-row">
             <h1
@@ -94,15 +94,15 @@ export default function Home() {
           style={{
             background: "var(--bg-secondary)",
             borderLeft: "0.5px solid var(--border-color)",
-            minHeight: "462px",
+            minHeight: "32vw",
           }}
         >
-          <div style={{ padding: "62px 0 0 60px" }}>
+          <div style={{ padding: "4.3vw 0 0 4.2vw" }}>
             <Timeline />
           </div>
           <div
             className="flex items-center justify-between"
-            style={{ position: "absolute", bottom: "57px", left: "60px", right: "50px" }}
+            style={{ position: "absolute", bottom: "4vw", left: "4.2vw", right: "3.5vw" }}
           >
             <div className="flex items-center gap-[12px] text-[14px]">
               <ThemeToggle />
