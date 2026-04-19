@@ -61,9 +61,9 @@ export default function AboutPage() {
       >
         <div className="flex flex-col md:flex-row">
           {/* Title */}
-          <div className="flex-1 p-5 md:p-[2.8vw_3.7vw_2.8vw_3.7vw]">
+          <div className="flex-1 p-5 md:p-[40px_54px_40px_54px] lg:p-[53px_54px_40px_54px]">
             <h1
-              className="text-[30px] md:text-[36px] lg:text-[clamp(36px,3.1vw,45px)] leading-[1.2]"
+              className="text-[30px] md:text-[36px] lg:text-[45px] leading-[1.2]"
               style={{ fontFamily: "Arial, sans-serif", color: "var(--text-primary)" }}
             >
               I am a designer, diver &amp; photographer<br />
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
           {/* Contact panel — hidden on mobile */}
           <div
-            className="hidden md:block w-full md:w-[24vw] md:max-w-[339px] shrink-0"
+            className="hidden md:block w-full md:w-[339px] shrink-0"
             style={{
               background: "var(--bg-primary)",
               borderLeft: "0.5px solid var(--border-color)",

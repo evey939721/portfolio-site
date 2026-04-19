@@ -81,24 +81,24 @@ html {
   .home-tools-band {
     position: absolute;
     left: 0; right: 0;
-    top: 47.5%;
-    height: 19.7%;
-    padding: 0 4vw;
+    top: 220px;
+    height: 91px;
+    padding: 0 59px;
   }
   .home-contact-band {
     position: absolute;
     left: 0; right: 0;
-    top: 67%;
-    bottom: 0;
-    padding: 5% 4vw;
+    top: 310px;
+    height: 152px;
+    padding: 24px 60px;
   }
   .home-edu-row {
     display: flex;
-    padding: 0 4vw;
-    margin-top: 0.4%;
+    padding: 0 59px;
+    margin-top: 2px;
   }
-  .home-edu-col { width: 45%; }
-  .home-title-row { padding: 0 3.7vw; }
+  .home-edu-col { width: 324px; }
+  .home-title-row { padding: 0 54px; }
 }
 
 /* Mobile layout for home bands */
