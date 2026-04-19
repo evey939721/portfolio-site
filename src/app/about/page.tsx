@@ -6,6 +6,7 @@ import Lightbox from "@/components/Lightbox";
 import ScrollToTop from "@/components/ScrollToTop";
 import { assetPath } from "@/lib/basePath";
 import { useLang } from "@/lib/i18n";
+import LazyMedia from "@/components/LazyMedia";
 
 interface ContactItem { label: string; value: string; link?: string }
 const contacts: ContactItem[] = [
@@ -180,10 +181,21 @@ export default function AboutPage() {
               }}
             >
               {isVideo(src) ? (
-                <video src={assetPath(src)} autoPlay loop muted playsInline className="w-full h-auto block" style={{ transition: "transform 0.4s ease" }} onMouseEnter={(e) => { e.currentTarget.style.transform = "scale(1.03)"; }} onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; }} />
+                <LazyMedia
+                  src={assetPath(src)} isVideo
+                  autoPlay loop muted playsInline
+                  mediaStyle={{ transition: "transform 0.4s ease" }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.03)"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1)"; }}
+                />
               ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={assetPath(src)} alt="" className="w-full h-auto block" loading={i < 6 ? "eager" : "lazy"} style={{ transition: "transform 0.4s ease" }} onMouseEnter={(e) => { e.currentTarget.style.transform = "scale(1.03)"; }} onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; }} />
+                <LazyMedia
+                  src={assetPath(src)} alt=""
+                  loading={i < 6 ? "eager" : "lazy"}
+                  mediaStyle={{ transition: "transform 0.4s ease" }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.03)"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1)"; }}
+                />
               )}
             </div>
           ))}

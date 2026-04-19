@@ -74,12 +74,12 @@ export default function Home() {
             className="home-tools-band"
           >
             <div className="flex items-start">
-              <span className="shrink-0 text-[14px]" style={{ width: "102px", color: "var(--text-primary)", lineHeight: "1.5" }}>{t("home.tools.ai")}</span>
-              <span className="text-[14px]" style={{ color: "var(--text-label)", lineHeight: "1.5" }}>{t("home.tools.ai.list")}</span>
+              <span className="shrink-0 text-[14px]" style={{ width: "102px", color: "var(--text-label)", lineHeight: "1.5" }}>{t("home.tools.ai")}</span>
+              <span className="text-[14px]" style={{ color: "var(--text-primary)", lineHeight: "1.5" }}>{t("home.tools.ai.list")}</span>
             </div>
             <div className="flex items-start">
-              <span className="shrink-0 text-[14px]" style={{ width: "102px", color: "var(--text-primary)", lineHeight: "1.5" }}>{t("home.tools.design")}</span>
-              <span className="text-[14px]" style={{ color: "var(--text-label)", lineHeight: "1.5" }}>{t("home.tools.design.list")}</span>
+              <span className="shrink-0 text-[14px]" style={{ width: "102px", color: "var(--text-label)", lineHeight: "1.5" }}>{t("home.tools.design")}</span>
+              <span className="text-[14px]" style={{ color: "var(--text-primary)", lineHeight: "1.5" }}>{t("home.tools.design.list")}</span>
             </div>
           </motion.div>
 

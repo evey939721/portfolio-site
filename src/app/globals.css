@@ -189,3 +189,38 @@ html {
 @media (min-width: 1024px) {
   .about-gallery { columns: 3; }
 }
+
+/* Lazy media placeholder shimmer */
+@keyframes lazy-shimmer {
+  0% { transform: translateX(-100%) rotate(15deg); }
+  100% { transform: translateX(100%) rotate(15deg); }
+}
+.lazy-media-placeholder {
+  background-color: #e8e8e8;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.dark .lazy-media-placeholder {
+  background-color: #2a2a2a;
+}
+.lazy-media-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: -50% 0;
+  width: 60%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.18) 50%,
+    transparent 100%
+  );
+  animation: lazy-shimmer 1.8s ease-in-out infinite;
+}
+.dark .lazy-media-placeholder::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.06) 50%,
+    transparent 100%
+  );
+}

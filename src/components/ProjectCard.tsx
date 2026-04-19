@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useTheme } from "@/lib/theme";
 import { assetPath } from "@/lib/basePath";
 import type { Project } from "@/data/projects";
+import LazyMedia from "@/components/LazyMedia";
 
 interface ProjectCardProps {
   project: Project;
@@ -52,11 +53,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         <div className="relative w-full aspect-square overflow-hidden" style={{ background: "var(--bg-card)" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <LazyMedia
             src={assetPath(project.coverImage)}
             alt={project.name}
-            className={`absolute inset-0 w-full h-full object-cover transition-transform duration-400 ease-in-out ${hasHover ? "group-hover:opacity-0 transition-opacity" : "group-hover:scale-105"}`}
+            mediaClassName="w-full h-full object-cover block"
+            className={`absolute inset-0 w-full h-full ${hasHover ? "group-hover:opacity-0 transition-opacity duration-400 ease-in-out" : "group-hover:scale-105 transition-transform duration-400 ease-in-out"}`}
+            style={{ width: "100%", height: "100%" }}
           />
           {hasHover && (
             // eslint-disable-next-line @next/next/no-img-element

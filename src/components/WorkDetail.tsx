@@ -6,6 +6,7 @@ import { useTheme } from "@/lib/theme";
 import { assetPath } from "@/lib/basePath";
 import type { Project } from "@/data/projects";
 import PdfRenderer from "@/components/PdfRenderer";
+import LazyMedia from "@/components/LazyMedia";
 
 type View = "feature" | "presskit";
 
@@ -175,17 +176,20 @@ export default function WorkDetail({ project }: { project: Project }) {
         }}
       >
         {isVideoFile(src) ? (
-          <video src={assetPath(src)} loop muted playsInline preload="metadata" className="w-full h-auto block"
-            style={{ transition: "transform 0.4s ease" }}
-            onMouseEnter={(e) => { e.currentTarget.play(); e.currentTarget.style.transform = "scale(1.03)"; }}
-            onMouseLeave={(e) => { e.currentTarget.pause(); e.currentTarget.style.transform = "scale(1)"; }}
+          <LazyMedia
+            src={assetPath(src)} isVideo
+            loop muted playsInline preload="metadata"
+            mediaStyle={{ transition: "transform 0.4s ease" }}
+            onMouseEnter={(e) => { const v = e.currentTarget as unknown as HTMLVideoElement; v.play?.(); v.style.transform = "scale(1.03)"; }}
+            onMouseLeave={(e) => { const v = e.currentTarget as unknown as HTMLVideoElement; v.pause?.(); v.style.transform = "scale(1)"; }}
           />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={assetPath(src)} alt={project.name} className="w-full h-auto block" loading={eager ? "eager" : "lazy"}
-            style={{ transition: "transform 0.4s ease" }}
-            onMouseEnter={(e) => { e.currentTarget.style.transform = "scale(1.03)"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; }}
+          <LazyMedia
+            src={assetPath(src)} alt={project.name}
+            loading={eager ? "eager" : "lazy"}
+            mediaStyle={{ transition: "transform 0.4s ease" }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.03)"; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1)"; }}
           />
         )}
       </div>
@@ -202,7 +206,7 @@ export default function WorkDetail({ project }: { project: Project }) {
           {hasLandingpage && landingpages.map((lp, i) => (
             <div key={lp} onClick={() => openViewer(lp, allViewable, true)}
               style={{ marginBottom: "16px", borderRadius: "6px", overflow: "hidden", background: "var(--bg-card)", cursor: "pointer" }}>
-              <video src={assetPath(lp)} autoPlay loop muted playsInline className="w-full h-auto block" />
+              <LazyMedia src={assetPath(lp)} isVideo autoPlay loop muted playsInline />
             </div>
           ))}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
