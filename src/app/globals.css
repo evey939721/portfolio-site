@@ -60,6 +60,18 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+html.lang-zh body {
+  font-family: 'Noto Sans HK', Arial, Helvetica, sans-serif;
+}
+
+html.lang-zh [style*="font-family"] {
+  font-family: 'Noto Sans HK', Arial, Helvetica, sans-serif !important;
+}
+
+html.lang-zh .home-title-row [style*="font-family"] {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
 html {
   scroll-behavior: smooth;
   overscroll-behavior-y: none;
@@ -81,24 +93,26 @@ html {
   .home-tools-band {
     position: absolute;
     left: 0; right: 0;
-    top: 220px;
+    top: 270px;
     height: 91px;
-    padding: 0 59px;
+    padding: 0 44px;
   }
   .home-contact-band {
     position: absolute;
     left: 0; right: 0;
-    top: 310px;
-    height: 152px;
-    padding: 24px 60px;
+    top: 360px;
+    height: 172px;
+    padding: 24px 44px;
   }
   .home-edu-row {
     display: flex;
-    padding: 0 59px;
+    gap: 20px;
+    padding: 0 44px;
     margin-top: 2px;
   }
-  .home-edu-col { width: 324px; }
-  .home-title-row { padding: 0 54px; }
+  .home-edu-col { width: 45%; }
+  .home-title-evey { width: 45%; margin-right: 20px; }
+  .home-title-row { padding: 20px 44px 0 44px; }
 }
 
 /* Mobile layout for home bands */
@@ -133,6 +147,11 @@ html {
 .home-contact-band {
   background: var(--bg-contact);
   border-top: 0.5px solid var(--border-color);
+}
+
+/* Contact link hover — text turns white */
+.group\/link:hover .contact-link-text {
+  color: var(--text-primary) !important;
 }
 
 /* WorkShow viewer responsive */

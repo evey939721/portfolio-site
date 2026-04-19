@@ -1,9 +1,11 @@
 "use client";
 
 import { useTheme } from "@/lib/theme";
+import { useLang } from "@/lib/i18n";
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLang();
 
   return (
     <div
@@ -19,7 +21,7 @@ export default function ThemeToggle() {
           cursor: theme === "dark" ? "pointer" : "default",
         }}
       >
-        Light mode
+        {t("theme.light")}
       </button>
       <span style={{ color: "var(--text-subtle)" }}>/</span>
       <button
@@ -31,7 +33,7 @@ export default function ThemeToggle() {
           cursor: theme === "light" ? "pointer" : "default",
         }}
       >
-        Dark mode
+        {t("theme.dark")}
       </button>
     </div>
   );

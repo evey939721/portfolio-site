@@ -1,12 +1,14 @@
 "use client";
 
 import { timelineGroups, projects, type TimelineEntry } from "@/data/projects";
+import { useLang } from "@/lib/i18n";
 
 interface TimelineProps {
   onProjectClick?: (slug: string) => void;
 }
 
 export default function Timeline({ onProjectClick }: TimelineProps) {
+  const { t } = useLang();
   const handleClick = (slug: string) => {
     if (onProjectClick) {
       onProjectClick(slug);
@@ -81,10 +83,10 @@ export default function Timeline({ onProjectClick }: TimelineProps) {
 
       <div className="flex items-center" style={{ gap: "44px" }}>
         <span className="text-[14px]" style={{ color: "var(--text-primary)", lineHeight: "1.2" }}>
-          AI work
+          {t("timeline.aiwork")}
         </span>
         <span className="text-[14px]" style={{ color: "var(--text-subtle)", lineHeight: "1.2" }}>
-          Update Later
+          {t("timeline.update")}
         </span>
       </div>
     </div>

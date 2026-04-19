@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import { useLang } from "@/lib/i18n";
 
 export default function Header() {
   const pathname = usePathname();
+  const { t } = useLang();
   const isWork = pathname === "/" || pathname.startsWith("/work");
   const isAbout = pathname === "/about";
   const isDetail = pathname.startsWith("/work/");
@@ -16,7 +18,6 @@ export default function Header() {
   useEffect(() => {
     if (!isHome) { setScrolledPastName(false); return; }
     const onScroll = () => {
-      // EVEY GUAN section is ~175px tall from content top
       setScrolledPastName(window.scrollY > 175);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -27,7 +28,7 @@ export default function Header() {
     ? null
     : (isHome && scrolledPastName)
       ? "EVEY GUAN"
-      : "PORTFOLIO";
+      : t("nav.portfolio");
 
   return (
     <header
@@ -37,7 +38,6 @@ export default function Header() {
         borderBottom: "0.5px solid var(--border-color)",
       }}
     >
-      {/* Left — absolute positioned */}
       <div className="absolute left-4 md:left-[44px] top-0 h-full flex items-center">
         {isDetail ? (
           <Link
@@ -48,7 +48,7 @@ export default function Header() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5" /><path d="M12 19l-7-7 7-7" />
             </svg>
-            BACK
+            {t("nav.back")}
           </Link>
         ) : (
           <span
@@ -64,7 +64,6 @@ export default function Header() {
         )}
       </div>
 
-      {/* Center — absolute centered */}
       <nav
         className="absolute left-1/2 top-0 h-full flex items-center gap-12 md:gap-[106px]"
         style={{ transform: "translateX(-50%)" }}
@@ -79,7 +78,7 @@ export default function Header() {
             opacity: isWork ? 1 : 0.8,
           }}
         >
-          WORK
+          {t("nav.work")}
           <span className="absolute bottom-0 left-1/2 h-[3px] group-hover/work:w-[16px] w-0 transition-all duration-300 ease-out" style={{ transform: "translateX(-50%)", background: "var(--text-primary)" }} />
         </Link>
         <Link
@@ -92,12 +91,11 @@ export default function Header() {
             opacity: isAbout ? 1 : 0.8,
           }}
         >
-          ABOUT
+          {t("nav.about")}
           <span className="absolute bottom-0 left-1/2 h-[3px] group-hover/about:w-[16px] w-0 transition-all duration-300 ease-out" style={{ transform: "translateX(-50%)", background: "var(--text-primary)" }} />
         </Link>
       </nav>
 
-      {/* Right — absolute positioned */}
       <div className="absolute right-4 md:right-[44px] top-0 h-full flex items-center">
         <span
           className="text-[14px]"
